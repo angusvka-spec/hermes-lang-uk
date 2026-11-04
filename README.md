@@ -1,5 +1,7 @@
 # Ukrainian for Hermes
 
+**Слава Україні! 🇺🇦 — Glory to Ukraine!**
+
 [Українська інструкція](README.uk.md) · [Download](https://github.com/angusvka-spec/hermes-lang-uk-sms/releases/latest) · MIT license
 
 A Ukrainian language pack for **Hermes Agent CLI, TUI and Hermes Desktop**.

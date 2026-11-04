@@ -1,5 +1,7 @@
 # Українська мова для Hermes
 
+**Слава Україні! 🇺🇦**
+
 [English instructions](README.md) · [Завантажити](https://github.com/angusvka-spec/hermes-lang-uk-sms/releases/latest) · Ліцензія MIT
 
 Український мовний пакет для **командного інтерфейсу Hermes Agent (CLI),
