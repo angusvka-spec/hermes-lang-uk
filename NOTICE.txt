@@ -1,0 +1,21 @@
+Hermes Ukrainian language pack, version 0.4.0.
+
+Core and TUI Ukrainian catalogs originate from Nous Research Hermes Agent
+contributors, MIT license, upstream release 0.22.6, commit:
+f0d94882e89ab8d4098b5bb2f166adfb9ee0a0ab
+https://github.com/NousResearch/hermes-agent/tree/f0d94882e89ab8d4098b5bb2f166adfb9ee0a0ab
+
+English reference catalogs in tests/reference/ are derived from the same
+upstream commit and retain the upstream MIT license in LICENSE.
+This pack adds terminology adjustments, Desktop translations, conditional
+Ukrainian labels, packaging, documentation and installation tools.
+Desktop additions reuse matching Hermes TUI wording and include generated
+translations. Not all strings have been reviewed by a human.
+
+Terminology work consulted Microsoft terminology/style guidance and Google
+Chat Ukrainian help. Their documents and terminology databases are not
+redistributed in this repository. Microsoft, Google and Nous Research do not
+endorse this independent pack.
+
+The Desktop companion uses the official ctx.i18n.registerAppLocale API.
+It registers locale data only and declares no capabilities.

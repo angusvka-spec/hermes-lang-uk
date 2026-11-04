@@ -1,0 +1,8 @@
+name: hermes-lang-uk-sms
+version: 0.4.0
+description: Ukrainian language pack for Hermes CLI, TUI and Desktop
+requires_hermes: '>=0.22.6'
+provides_locales:
+  - id: uk
+    endonym: Українська
+    rtl: false

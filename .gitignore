@@ -1,0 +1,14 @@
+dist/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+auth.json
+config.yaml
+*.db
+*.db-*
+logs/
+sessions/
+backups/
+.hermes-package.json

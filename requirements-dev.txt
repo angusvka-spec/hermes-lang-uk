@@ -1,0 +1,2 @@
+# Build and validation only; installing the language pack needs no packages.
+ruamel.yaml==0.18.16
