@@ -1,9 +1,9 @@
-Hermes Ukrainian language pack, version 0.4.0.
+Hermes Ukrainian language pack, version 0.5.0.
 
 Core and TUI Ukrainian catalogs originate from Nous Research Hermes Agent
-contributors, MIT license, upstream release 0.22.6, commit:
-f0d94882e89ab8d4098b5bb2f166adfb9ee0a0ab
-https://github.com/NousResearch/hermes-agent/tree/f0d94882e89ab8d4098b5bb2f166adfb9ee0a0ab
+contributors, MIT license, upstream release 0.23.1, commit:
+3b421578588243f920886e6fe79a6faa87ea026e
+https://github.com/NousResearch/hermes-agent/tree/3b421578588243f920886e6fe79a6faa87ea026e
 
 English reference catalogs in tests/reference/ are derived from the same
 upstream commit and retain the upstream MIT license in LICENSE.

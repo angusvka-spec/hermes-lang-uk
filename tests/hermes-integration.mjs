@@ -45,6 +45,8 @@ try {
       assert.equal(Array.isArray(actual) ? 'array' : typeof actual, item.type, `${mode}: ${key}`)
     }
     assert.equal(resolved.sidebar.nav.capabilities, 'Можливості')
+    assert.match(resolved.intro.stock.none[0], /^Опишіть/)
+    assert.match(resolved.composer.newSessionPlaceholders[0], /^Що/)
     assert.match(resolved.desktop.yoloSystem(false), /вимкнено/)
     assert.match(resolved.firstRun.useName('Приклад'), /Приклад/)
     assert.ok(!resolved.firstRun.useName('Приклад').includes('{0}'))

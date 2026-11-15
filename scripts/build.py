@@ -21,7 +21,7 @@ def build():
     source = template.replace(token, json.dumps(desktop_tree(), ensure_ascii=False, indent=2))
     (ROOT / "desktop/plugin.js").write_text(source, encoding="utf-8", newline="\n")
     version = load_yaml(ROOT / "plugin.yaml")["version"]
-    name = f"hermes-lang-uk-sms-{version}"
+    name = f"hermes-lang-uk-{version}"
     output = ROOT / "dist"
     output.mkdir(exist_ok=True)
     archive = output / f"{name}.zip"

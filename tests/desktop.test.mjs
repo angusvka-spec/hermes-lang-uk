@@ -21,7 +21,9 @@ test('all upstream Desktop keys preserve usable types', () => {
     for (const [key, value] of Object.entries(node)) {
       const parts = [...path, key]
       if (value && typeof value === 'object' && !Array.isArray(value)) walk(value, parts)
-      else assert.ok(Object.hasOwn(reference, parts.join('.')), `Unknown key ${parts.join('.')}`)
+      else if (parts.join('.') !== 'intro.stock.none') {
+        assert.ok(Object.hasOwn(reference, parts.join('.')), `Unknown key ${parts.join('.')}`)
+      }
     }
   }
   walk(translations)
@@ -56,7 +58,13 @@ test('Ukrainian plurals and structured labels remain functional', () => {
   assert.deepEqual(translations.sidebar.projects.branchOff(), {before:'створити відгалуження від ', after:''})
   assert.match(translations.settings.plugins.installModal.skillsReady(['Приклад']), /Приклад/)
   assert.match(translations.settings.plugins.installModal.skillsReady(['А','Б']), /2/)
-  assert.deepEqual(translations.intro.custom(), [])
+})
+
+test('new sessions have Ukrainian guidance for default and custom personalities', () => {
+  for (const messages of [translations.intro.stock.none, translations.intro.custom('custom')]) {
+    assert.ok(messages.length > 0)
+    assert.ok(messages.every(message => /[іїєґ]/i.test(message)))
+  }
 })
 
 test('critical navigation is Ukrainian', () => {

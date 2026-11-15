@@ -15868,7 +15868,57 @@
       "webappHostDesc"
     ],
     "type": "string",
-    "text": "The Webapp always uses the Hermes host that serves it. To switch gateways, sign in to Hermes Cloud or manage saved connections, use the Hermes Desktop app."
+    "text": "The Webapp always runs on the Hermes host that serves it. The saved connections below are this machine's list, shared with the Hermes Desktop app; other gateways are reached through this host."
+  },
+  "settings.gateway.webappOauthPaste.title": {
+    "path": [
+      "settings",
+      "gateway",
+      "webappOauthPaste",
+      "title"
+    ],
+    "type": "string",
+    "text": "Finish signing in"
+  },
+  "settings.gateway.webappOauthPaste.description": {
+    "path": [
+      "settings",
+      "gateway",
+      "webappOauthPaste",
+      "description"
+    ],
+    "type": "string",
+    "text": "If the sign-in tab ended on an address that would not load (this browser is not on the gateway's machine), paste that address here."
+  },
+  "settings.gateway.webappOauthPaste.placeholder": {
+    "path": [
+      "settings",
+      "gateway",
+      "webappOauthPaste",
+      "placeholder"
+    ],
+    "type": "string",
+    "text": "http://127.0.0.1:…/webapp/gateway-connections/oauth/callback?…"
+  },
+  "settings.gateway.webappOauthPaste.finish": {
+    "path": [
+      "settings",
+      "gateway",
+      "webappOauthPaste",
+      "finish"
+    ],
+    "type": "string",
+    "text": "Finish"
+  },
+  "settings.gateway.webappOauthPaste.failed": {
+    "path": [
+      "settings",
+      "gateway",
+      "webappOauthPaste",
+      "failed"
+    ],
+    "type": "string",
+    "text": "Could not finish signing in"
   },
   "settings.gateway.webAccess.title": {
     "path": [
@@ -16089,6 +16139,60 @@
     ],
     "type": "string",
     "text": "The gateway didn't stop serving the web app within 90 seconds."
+  },
+  "settings.gateway.webAccess.startStages.preparing": {
+    "path": [
+      "settings",
+      "gateway",
+      "webAccess",
+      "startStages",
+      "preparing"
+    ],
+    "type": "string",
+    "text": "Getting the web app ready. Building it can take a few minutes."
+  },
+  "settings.gateway.webAccess.startStages.building": {
+    "path": [
+      "settings",
+      "gateway",
+      "webAccess",
+      "startStages",
+      "building"
+    ],
+    "type": "string",
+    "text": "Building the web app. This can take a few minutes."
+  },
+  "settings.gateway.webAccess.startStages.registering": {
+    "path": [
+      "settings",
+      "gateway",
+      "webAccess",
+      "startStages",
+      "registering"
+    ],
+    "type": "string",
+    "text": "Setting up Nous sign-in for this address."
+  },
+  "settings.gateway.webAccess.startStages.restarting": {
+    "path": [
+      "settings",
+      "gateway",
+      "webAccess",
+      "startStages",
+      "restarting"
+    ],
+    "type": "string",
+    "text": "Restarting the gateway to serve the web app."
+  },
+  "settings.gateway.webAccess.startElapsed": {
+    "path": [
+      "settings",
+      "gateway",
+      "webAccess",
+      "startElapsed"
+    ],
+    "type": "function",
+    "text": "{0} elapsed"
   },
   "settings.gateway.webAccess.start": {
     "path": [
@@ -18288,28 +18392,6 @@
     "type": "string",
     "text": "Context compaction"
   },
-  "settings.model.tasks.skills_hub.label": {
-    "path": [
-      "settings",
-      "model",
-      "tasks",
-      "skills_hub",
-      "label"
-    ],
-    "type": "string",
-    "text": "Skills hub"
-  },
-  "settings.model.tasks.skills_hub.hint": {
-    "path": [
-      "settings",
-      "model",
-      "tasks",
-      "skills_hub",
-      "hint"
-    ],
-    "type": "string",
-    "text": "Skill search"
-  },
   "settings.model.tasks.approval.label": {
     "path": [
       "settings",
@@ -19320,6 +19402,72 @@
     ],
     "type": "string",
     "text": "Only on models that offer it."
+  },
+  "settings.model.subagents.routing.daybreakLabel": {
+    "path": [
+      "settings",
+      "model",
+      "subagents",
+      "routing",
+      "daybreakLabel"
+    ],
+    "type": "string",
+    "text": "Daybreak"
+  },
+  "settings.model.subagents.routing.daybreakOff": {
+    "path": [
+      "settings",
+      "model",
+      "subagents",
+      "routing",
+      "daybreakOff"
+    ],
+    "type": "string",
+    "text": "Off"
+  },
+  "settings.model.subagents.routing.daybreakOn": {
+    "path": [
+      "settings",
+      "model",
+      "subagents",
+      "routing",
+      "daybreakOn"
+    ],
+    "type": "string",
+    "text": "On"
+  },
+  "settings.model.subagents.routing.daybreakHint": {
+    "path": [
+      "settings",
+      "model",
+      "subagents",
+      "routing",
+      "daybreakHint"
+    ],
+    "type": "string",
+    "text": "OpenAI trusted access with reduced guardrails, for this route only."
+  },
+  "settings.model.subagents.routing.daybreakUnlisted": {
+    "path": [
+      "settings",
+      "model",
+      "subagents",
+      "routing",
+      "daybreakUnlisted"
+    ],
+    "type": "string",
+    "text": "This model is not listed for Daybreak on your account. Turn it off or pick another model."
+  },
+  "settings.model.subagents.routing.daybreakNeedsPlugin": {
+    "path": [
+      "settings",
+      "model",
+      "subagents",
+      "routing",
+      "daybreakNeedsPlugin"
+    ],
+    "type": "string",
+    "text": "Your Advanced Delegation plugin does not run Daybreak routes yet. Update it, or turn this off."
   },
   "settings.model.subagents.routing.optional": {
     "path": [
@@ -23871,7 +24019,7 @@
       "description"
     ],
     "type": "string",
-    "text": "Copies your default browser's logins and cookies into a managed snapshot the agent browses with. Your live profile is never opened directly. Applies to new sessions."
+    "text": "Copies your default browser's logins and cookies into a managed snapshot the agent browses with, and signs the in-app Browser tab in with them too. Your live profile is never opened directly. Applies to new sessions."
   },
   "settings.toolsets.browserRealProfile.enabledTitle": {
     "path": [
@@ -23911,7 +24059,7 @@
       "disabledMessage"
     ],
     "type": "string",
-    "text": "The profile snapshot will be deleted; new sessions use a clean browser."
+    "text": "The profile snapshot will be deleted and the in-app browser signed out of it; new sessions use a clean browser."
   },
   "settings.toolsets.browserRealProfile.failedSave": {
     "path": [
@@ -23922,6 +24070,56 @@
     ],
     "type": "string",
     "text": "Could not save the real-profile setting"
+  },
+  "settings.toolsets.browserRealProfile.reimportSignins": {
+    "path": [
+      "settings",
+      "toolsets",
+      "browserRealProfile",
+      "reimportSignins"
+    ],
+    "type": "string",
+    "text": "Re-import sign-ins"
+  },
+  "settings.toolsets.browserRealProfile.signinsImportedTitle": {
+    "path": [
+      "settings",
+      "toolsets",
+      "browserRealProfile",
+      "signinsImportedTitle"
+    ],
+    "type": "string",
+    "text": "In-app browser sign-ins"
+  },
+  "settings.toolsets.browserRealProfile.signinsImported": {
+    "path": [
+      "settings",
+      "toolsets",
+      "browserRealProfile",
+      "signinsImported"
+    ],
+    "type": "function",
+    "text": "Signed the in-app browser in with {0} cookies from your browser profile."
+  },
+  "settings.toolsets.browserRealProfile.signinsRemote": {
+    "path": [
+      "settings",
+      "toolsets",
+      "browserRealProfile",
+      "signinsRemote"
+    ],
+    "type": "string",
+    "text": "This backend runs on another machine, so its browser profile is not imported into the in-app browser."
+  },
+  "settings.toolsets.browserRealProfile.signinsFailed": {
+    "path": [
+      "settings",
+      "toolsets",
+      "browserRealProfile",
+      "signinsFailed"
+    ],
+    "type": "string",
+    "text": "Could not import sign-ins into the in-app browser"
   },
   "settings.toolsets.browserRealProfile.prompt.title": {
     "path": [
@@ -23943,7 +24141,7 @@
       "body"
     ],
     "type": "string",
-    "text": "Let Hermes browse with a snapshot of your default browser profile, so sites open already signed in."
+    "text": "Let Hermes browse with a snapshot of your default browser profile, so sites open already signed in, both for the agent and in the in-app Browser tab."
   },
   "settings.toolsets.browserRealProfile.prompt.bulletSnapshot": {
     "path": [
@@ -25120,6 +25318,87 @@
     "type": "function",
     "text": "{0} updated to the latest commit."
   },
+  "skills.plugins.updateAll": {
+    "path": [
+      "skills",
+      "plugins",
+      "updateAll"
+    ],
+    "type": "string",
+    "text": "Update all"
+  },
+  "skills.plugins.updatingAll": {
+    "path": [
+      "skills",
+      "plugins",
+      "updatingAll"
+    ],
+    "type": "string",
+    "text": "Updating…"
+  },
+  "skills.plugins.updateAllTip": {
+    "path": [
+      "skills",
+      "plugins",
+      "updateAllTip"
+    ],
+    "type": "string",
+    "text": "Check every installed plugin and apply the updates that need no review"
+  },
+  "skills.plugins.updateAllDone": {
+    "path": [
+      "skills",
+      "plugins",
+      "updateAllDone"
+    ],
+    "type": "function",
+    "text": "Updated {0}, {1} need review, {2} failed"
+  },
+  "skills.plugins.updateAllNone": {
+    "path": [
+      "skills",
+      "plugins",
+      "updateAllNone"
+    ],
+    "type": "string",
+    "text": "All plugins are up to date"
+  },
+  "skills.plugins.updateAllFailed": {
+    "path": [
+      "skills",
+      "plugins",
+      "updateAllFailed"
+    ],
+    "type": "string",
+    "text": "Could not update plugins"
+  },
+  "skills.plugins.autoUpdate": {
+    "path": [
+      "skills",
+      "plugins",
+      "autoUpdate"
+    ],
+    "type": "string",
+    "text": "Auto-update"
+  },
+  "skills.plugins.autoUpdateTip": {
+    "path": [
+      "skills",
+      "plugins",
+      "autoUpdateTip"
+    ],
+    "type": "function",
+    "text": "Apply plugin updates automatically when the gateway checks (every {0} h). Updated code loads in new sessions."
+  },
+  "skills.plugins.autoUpdateFailed": {
+    "path": [
+      "skills",
+      "plugins",
+      "autoUpdateFailed"
+    ],
+    "type": "string",
+    "text": "Could not change plugin auto-update"
+  },
   "skills.plugins.previewScriptPromptTitle": {
     "path": [
       "skills",
@@ -26108,7 +26387,7 @@
       "opening"
     ],
     "type": "string",
-    "text": "Opening gateway group…"
+    "text": "Opening group chat…"
   },
   "gatewayGroupOpen.lookupFailed": {
     "path": [
@@ -26124,7 +26403,7 @@
       "missing"
     ],
     "type": "string",
-    "text": "This gateway group no longer exists."
+    "text": "This group chat no longer exists."
   },
   "agents.extendedTranscript": {
     "path": [
@@ -28664,6 +28943,222 @@
     ],
     "type": "string",
     "text": "Open logs"
+  },
+  "messaging.relayLink.title": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "title"
+    ],
+    "type": "string",
+    "text": "Team Gateway"
+  },
+  "messaging.relayLink.badge": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "badge"
+    ],
+    "type": "string",
+    "text": "No bot token needed"
+  },
+  "messaging.relayLink.intro": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "intro"
+    ],
+    "type": "function",
+    "text": "{0} reaches this agent through the shared Hermes bot. Link your {0} account to it and message the bot to talk to your agent."
+  },
+  "messaging.relayLink.link": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "link"
+    ],
+    "type": "function",
+    "text": "Link {0}"
+  },
+  "messaging.relayLink.linkAnother": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "linkAnother"
+    ],
+    "type": "function",
+    "text": "Link another {0} account"
+  },
+  "messaging.relayLink.linkedAccounts": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "linkedAccounts"
+    ],
+    "type": "string",
+    "text": "Linked accounts"
+  },
+  "messaging.relayLink.unlink": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "unlink"
+    ],
+    "type": "string",
+    "text": "Unlink"
+  },
+  "messaging.relayLink.unlinkFailed": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "unlinkFailed"
+    ],
+    "type": "string",
+    "text": "Couldn’t unlink that account"
+  },
+  "messaging.relayLink.stepOpen": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "stepOpen"
+    ],
+    "type": "function",
+    "text": "1. Scan the code with your phone, or open the bot in {0}."
+  },
+  "messaging.relayLink.stepSend": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "stepSend"
+    ],
+    "type": "string",
+    "text": "2. Send the bot this message from the account you want to link:"
+  },
+  "messaging.relayLink.open": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "open"
+    ],
+    "type": "function",
+    "text": "Open {0}"
+  },
+  "messaging.relayLink.copy": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "copy"
+    ],
+    "type": "string",
+    "text": "Copy message"
+  },
+  "messaging.relayLink.copied": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "copied"
+    ],
+    "type": "string",
+    "text": "Copied"
+  },
+  "messaging.relayLink.copyFailed": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "copyFailed"
+    ],
+    "type": "function",
+    "text": "Copy failed. Type {0} instead."
+  },
+  "messaging.relayLink.waiting": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "waiting"
+    ],
+    "type": "string",
+    "text": "Waiting for the bot to see your message. The code works once."
+  },
+  "messaging.relayLink.linked": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "linked"
+    ],
+    "type": "function",
+    "text": "{0} account linked. Message the bot to talk to your agent."
+  },
+  "messaging.relayLink.expired": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "expired"
+    ],
+    "type": "string",
+    "text": "That code expired before it was used. Get a new code and try again."
+  },
+  "messaging.relayLink.refused": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "refused"
+    ],
+    "type": "function",
+    "text": "{0} refused the link. Get a new code and try again."
+  },
+  "messaging.relayLink.qrAlt": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "qrAlt"
+    ],
+    "type": "function",
+    "text": "QR code for the shared {0} bot"
+  },
+  "messaging.relayLink.managed": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "managed"
+    ],
+    "type": "string",
+    "text": "Managed by Team Gateway"
+  },
+  "messaging.relayLink.managedNote": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "managedNote"
+    ],
+    "type": "function",
+    "text": "Team Gateway carries messaging on this deployment, so the gateway turns the direct {0} connection off at every start. To run it alongside the relay, set GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true in the gateway's environment (a direct connection keeps the instance from scaling to zero and can deliver messages twice)."
+  },
+  "messaging.relayLink.managedIntro": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "managedIntro"
+    ],
+    "type": "string",
+    "text": "This agent's accounts are linked from Nous Portal."
+  },
+  "messaging.relayLink.openPortal": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "openPortal"
+    ],
+    "type": "string",
+    "text": "Link accounts in Nous Portal"
+  },
+  "messaging.relayLink.noNewAccount": {
+    "path": [
+      "messaging",
+      "relayLink",
+      "noNewAccount"
+    ],
+    "type": "function",
+    "text": "The code is no longer active and no new account appeared. If your {0} account isn't listed, get a new code and try again."
   },
   "messaging.telegramQr.title": {
     "path": [
@@ -41173,6 +41668,24 @@
     "type": "string",
     "text": "Fast mode update failed"
   },
+  "shell.modelOptions.daybreak": {
+    "path": [
+      "shell",
+      "modelOptions",
+      "daybreak"
+    ],
+    "type": "string",
+    "text": "Daybreak"
+  },
+  "shell.modelOptions.daybreakFailed": {
+    "path": [
+      "shell",
+      "modelOptions",
+      "daybreakFailed"
+    ],
+    "type": "string",
+    "text": "Daybreak update failed"
+  },
   "shell.gatewayMenu.gateway": {
     "path": [
       "shell",
@@ -42140,6 +42653,83 @@
     ],
     "type": "string",
     "text": "Tool definitions"
+  },
+  "shell.statusbar.contextUsagePanel.compact.action": {
+    "path": [
+      "shell",
+      "statusbar",
+      "contextUsagePanel",
+      "compact",
+      "action"
+    ],
+    "type": "string",
+    "text": "Compact conversation"
+  },
+  "shell.statusbar.contextUsagePanel.compact.busyHint": {
+    "path": [
+      "shell",
+      "statusbar",
+      "contextUsagePanel",
+      "compact",
+      "busyHint"
+    ],
+    "type": "string",
+    "text": "Finish or stop the current reply first"
+  },
+  "shell.statusbar.contextUsagePanel.compact.confirm": {
+    "path": [
+      "shell",
+      "statusbar",
+      "contextUsagePanel",
+      "compact",
+      "confirm"
+    ],
+    "type": "string",
+    "text": "Compact"
+  },
+  "shell.statusbar.contextUsagePanel.compact.hint": {
+    "path": [
+      "shell",
+      "statusbar",
+      "contextUsagePanel",
+      "compact",
+      "hint"
+    ],
+    "type": "string",
+    "text": "Summarize older context to make room. Continue in this same conversation."
+  },
+  "shell.statusbar.contextUsagePanel.compact.question": {
+    "path": [
+      "shell",
+      "statusbar",
+      "contextUsagePanel",
+      "compact",
+      "question"
+    ],
+    "type": "string",
+    "text": "Compress this chat into a summary?"
+  },
+  "shell.statusbar.contextUsagePanel.compact.questionNamed": {
+    "path": [
+      "shell",
+      "statusbar",
+      "contextUsagePanel",
+      "compact",
+      "questionNamed"
+    ],
+    "type": "function",
+    "text": "Compress “{0}” into a summary?"
+  },
+  "shell.statusbar.contextUsagePanel.compact.working": {
+    "path": [
+      "shell",
+      "statusbar",
+      "contextUsagePanel",
+      "compact",
+      "working"
+    ],
+    "type": "string",
+    "text": "Compacting…"
   },
   "shell.statusbar.contextUsagePanel.empty": {
     "path": [
@@ -43654,6 +44244,96 @@
     "type": "string",
     "text": "Cancel comment"
   },
+  "preview.web.vaultFill": {
+    "path": [
+      "preview",
+      "web",
+      "vaultFill"
+    ],
+    "type": "string",
+    "text": "Fill a saved login"
+  },
+  "preview.web.vaultTitle": {
+    "path": [
+      "preview",
+      "web",
+      "vaultTitle"
+    ],
+    "type": "function",
+    "text": "Saved logins for {0}"
+  },
+  "preview.web.vaultLoading": {
+    "path": [
+      "preview",
+      "web",
+      "vaultLoading"
+    ],
+    "type": "string",
+    "text": "Loading saved logins…"
+  },
+  "preview.web.vaultEmpty": {
+    "path": [
+      "preview",
+      "web",
+      "vaultEmpty"
+    ],
+    "type": "string",
+    "text": "No saved login for this site"
+  },
+  "preview.web.vaultUnlock": {
+    "path": [
+      "preview",
+      "web",
+      "vaultUnlock"
+    ],
+    "type": "function",
+    "text": "Unlock {0}"
+  },
+  "preview.web.vaultOpenSettings": {
+    "path": [
+      "preview",
+      "web",
+      "vaultOpenSettings"
+    ],
+    "type": "string",
+    "text": "Open Credential Vault settings"
+  },
+  "preview.web.vaultFilled": {
+    "path": [
+      "preview",
+      "web",
+      "vaultFilled"
+    ],
+    "type": "function",
+    "text": "Filled {0}. Review the form, then sign in."
+  },
+  "preview.web.vaultFillFailed": {
+    "path": [
+      "preview",
+      "web",
+      "vaultFillFailed"
+    ],
+    "type": "string",
+    "text": "Could not fill the login"
+  },
+  "preview.web.vaultLoadFailed": {
+    "path": [
+      "preview",
+      "web",
+      "vaultLoadFailed"
+    ],
+    "type": "string",
+    "text": "Could not load saved logins"
+  },
+  "preview.web.vaultPageNotReady": {
+    "path": [
+      "preview",
+      "web",
+      "vaultPageNotReady"
+    ],
+    "type": "string",
+    "text": "The page is still loading. Try again when it has finished."
+  },
   "interfaceMode.title": {
     "path": [
       "interfaceMode",
@@ -44386,6 +45066,15 @@
     ],
     "type": "string",
     "text": "Response stopped"
+  },
+  "assistant.thread.contentRefusedNotice": {
+    "path": [
+      "assistant",
+      "thread",
+      "contentRefusedNotice"
+    ],
+    "type": "string",
+    "text": "This message was refused by the model's safety filter — try a different query."
   },
   "assistant.thread.errorLayers.auth": {
     "path": [
@@ -46833,6 +47522,42 @@
     ],
     "type": "function",
     "text": "{0} tools"
+  },
+  "assistant.mcpSetup.launchCommand": {
+    "path": [
+      "assistant",
+      "mcpSetup",
+      "launchCommand"
+    ],
+    "type": "function",
+    "text": "Runs: {0}"
+  },
+  "assistant.mcpSetup.launchRemote": {
+    "path": [
+      "assistant",
+      "mcpSetup",
+      "launchRemote"
+    ],
+    "type": "function",
+    "text": "Connects to: {0}"
+  },
+  "assistant.mcpSetup.launchEnv": {
+    "path": [
+      "assistant",
+      "mcpSetup",
+      "launchEnv"
+    ],
+    "type": "function",
+    "text": "Env: {0}"
+  },
+  "assistant.mcpSetup.launchCwd": {
+    "path": [
+      "assistant",
+      "mcpSetup",
+      "launchCwd"
+    ],
+    "type": "function",
+    "text": "Working dir: {0}"
   },
   "assistant.mcpSetup.envRequired": {
     "path": [

@@ -13,7 +13,7 @@ import install
 
 with tempfile.TemporaryDirectory(prefix="hermes-uk-integration-") as temporary:
     home = Path(temporary)
-    (home / "config.yaml").write_text("display:\n  language: uk\nplugins:\n  enabled:\n    - hermes-lang-uk-sms\n", encoding="utf-8")
+    (home / "config.yaml").write_text("display:\n  language: uk\nplugins:\n  enabled:\n    - hermes-lang-uk\n", encoding="utf-8")
     os.environ["HERMES_HOME"] = str(home)
     os.environ["HERMES_LANGUAGE"] = "uk"
     os.environ["HERMES_RUNTIME_DIR"] = str(home / "runtime")
@@ -37,9 +37,9 @@ with tempfile.TemporaryDirectory(prefix="hermes-uk-integration-") as temporary:
     manager._load_plugin(manifest)
     loaded = manager._plugins[manifest_key(manifest)]
     assert loaded.enabled and not loaded.error, loaded.error
-    assert len(surface_catalog("uk", "core")) == 3515
-    assert len(surface_catalog("uk", "tui")) == 1390
-    assert len(surface_catalog("uk", "desktop")) == 5498
+    assert len(surface_catalog("uk", "core")) == 3538
+    assert len(surface_catalog("uk", "tui")) == 1445
+    assert len(surface_catalog("uk", "desktop")) == 5574
     assert "Відмовлено" in t("approval.denied") or "Відхилено" in t("approval.denied")
     sample = t("gateway.title.current_no_title", session_id="SAMPLE-123")
     assert "SAMPLE-123" in sample and "{session_id}" not in sample

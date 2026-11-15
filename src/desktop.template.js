@@ -8,8 +8,14 @@ const plural = (n, one, few, many) => {
   return category === 'one' ? one : category === 'few' ? few : many
 }
 
+const sessionIntros = [
+  'Опишіть, що потрібно зробити. Можете додати файл або навести приклад.',
+  'Поставте запитання або опишіть завдання своїми словами.',
+  'Розкажіть, з чого почнемо. Можете одразу додати потрібні матеріали.'
+]
+
 const structuredTranslations = {
-  intro: { custom: () => [] },
+  intro: { stock: { none: sessionIntros }, custom: () => sessionIntros },
   composer: {
     newSessionPlaceholders: [
       'Що потрібно зробити?', 'Дайте Hermes завдання', 'Про що хочете запитати?',
@@ -72,7 +78,7 @@ const mergeCatalog = (base, overrides) => {
 export const translations = mergeCatalog(staticTranslations, structuredTranslations)
 
 export default {
-  id: 'hermes-lang-uk-sms',
+  id: 'hermes-lang-uk',
   name: 'Український інтерфейс Hermes',
   capabilities: [],
   register(ctx) {

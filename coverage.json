@@ -1,9 +1,9 @@
 {
-  "version": "0.4.0",
-  "upstream_commit": "f0d94882e89ab8d4098b5bb2f166adfb9ee0a0ab",
-  "core_yaml_keys": 3515,
-  "tui_yaml_keys": 1390,
-  "desktop_yaml_keys": 5498,
-  "desktop_companion_entries": 5521,
+  "version": "0.5.0",
+  "upstream_commit": "3b421578588243f920886e6fe79a6faa87ea026e",
+  "core_yaml_keys": 3538,
+  "tui_yaml_keys": 1445,
+  "desktop_yaml_keys": 5574,
+  "desktop_companion_entries": 5597,
   "human_reviewed_all_strings": false
 }

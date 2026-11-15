@@ -1,3 +1,5 @@
+%YAML 1.1
+---
 agents.activeCount: '{0} активних'
 agents.ageDays: '{0} дн. тому'
 agents.ageHours: '{0} год тому'
@@ -1723,8 +1725,8 @@ freeTier.tryAgain: Спробувати ще раз
 freeTier.unreachableBody: Hermes не міг досягти служби Nous для завершення входу. Перевірте підключення до інтернету та спробуйте знову. Ваш сеанс все ще тут.
 freeTier.waiting: Очікування входу…
 gatewayGroupOpen.lookupFailed: Не вдалося знайти цю групу на шлюзі. Спробуйте ще раз.
-gatewayGroupOpen.missing: Ця група шлюзу більше не існує.
-gatewayGroupOpen.opening: Відкривається група шлюзу…
+gatewayGroupOpen.missing: Цього групового чату більше немає.
+gatewayGroupOpen.opening: Відкриваємо груповий чат…
 install.activeDesc: Це одноразове налаштування. Установчий файл Hermes завантажує залежності та конфігурує ваш комп'ютер. Подальші запуски пропустять цей крок.
 install.applyRemote: Застосувати та підключитися знову
 install.authNeedsOauth: Увійдіть через {0} перед тестуванням цього шлюзу.
@@ -2459,7 +2461,7 @@ profiles.displayNameLabel: Відображувальна назва
 profiles.displayNameTitle: Назвати цього агента
 profiles.editSoul: Редагувати SOUL.md…
 profiles.emptySoul: Порожній SOUL.md — почніть писати персона...
-profiles.env: env
+profiles.env: змінні середовища
 profiles.exportMenu: Експортувати…
 profiles.exportNeedsHost: 'Браузер не може зберегти архів профілю. На хості Hermes виконайте: hermes profile export {0}'
 profiles.exportProfile: Експорт профілю…
@@ -2627,7 +2629,7 @@ promptNotices.sessionCommands.undoUsage: 'використання: /undo [N]'
 promptNotices.staleTurnUnavailable: Це повідомлення більше не в історії цього чату.
 prompts.gatewayDisconnected: Hermes зараз офлайн. Підключіться знову, а потім надішліть його ще раз.
 prompts.reconnect: Перепідключити
-prompts.secretDesc: Hermes потребує довідки для продовження.
+prompts.secretDesc: Hermes потребує вашої допомоги, щоб продовжити.
 prompts.secretPlaceholder: значення секрету
 prompts.secretSendFailed: Не вдалося надіслати секрет
 prompts.secretTitle: Потрібен секрет
@@ -3578,7 +3580,7 @@ settings.gateway.webAccess.stopping: Зупинка
 settings.gateway.webAccess.title: Веб-доступ
 settings.gateway.webAccess.unavailable: Недоступно
 settings.gateway.webAccess.unavailableDetail: 'Шлюз не зміг надати веб-додаток: {0}'
-settings.gateway.webappHostDesc: Веб-додаток завжди використовує хост Hermes, який його надає. Для перемикання шлюзів, входу в Hermes Cloud або керування збереженими підключеннями використовуйте додаток Hermes Desktop.
+settings.gateway.webappHostDesc: Вебзастосунок завжди працює на сервері Hermes, який його обслуговує. Збережені нижче з’єднання належать цьому комп’ютеру й спільно використовуються з Hermes Desktop; доступ до інших шлюзів здійснюється через цей сервер.
 settings.gateway.webappHostTitle: Хост Hermes
 settings.hudModifier.description: Натисніть і відпустіть ⌘ + Option на Mac або Ctrl + Alt на Windows/Linux, щоб перемістити HUD наперед з будь-якого додатку. Вимкнено за замовчуванням; стосується лише цього пристрою.
 settings.hudModifier.missingHelper: Ця інсталяція Hermes не містить допоміжної програми жесту HUD. Оновіть або перезавантажте Hermes, а потім спробуйте знову.
@@ -3831,7 +3833,7 @@ settings.model.restartRequired: Цей бекенд працює на старо
 settings.model.restartingBackend: Перезавантаження бекенду...
 settings.model.setToMain: Встановити як основну
 settings.model.setUpProvider: Налаштувати {0}
-settings.model.setupProviderFallback: provider
+settings.model.setupProviderFallback: постачальник
 settings.model.speed: Швидкість
 settings.model.speedStandard: Стандартний
 settings.model.staleAuxAfter: ', а не на вашому основному моделі.'
@@ -3945,8 +3947,6 @@ settings.model.tasks.profile_describer.hint: Автоматичні описи �
 settings.model.tasks.profile_describer.label: Опис профілю
 settings.model.tasks.review.hint: /review reviewer subagent
 settings.model.tasks.review.label: Перегляд
-settings.model.tasks.skills_hub.hint: Пошук навичок
-settings.model.tasks.skills_hub.label: Центр навичок
 settings.model.tasks.title_generation.hint: Заголовки сеансів
 settings.model.tasks.title_generation.label: Генерація заголовків
 settings.model.tasks.triage_specifier.hint: Розробка Kanban-специфікацій
@@ -4075,7 +4075,7 @@ settings.plugins.installModal.viewPluginFiles: Переглянути файли
 settings.plugins.installModal.viewRepository: Переглянути репозиторій
 settings.plugins.kinds.bundled: в комплекті
 settings.plugins.kinds.disk: на диску
-settings.plugins.kinds.runtime: runtime
+settings.plugins.kinds.runtime: середовище виконання
 settings.plugins.openFolder: Відкрити папку робочих столу плагінів
 settings.plugins.rescan: Пересканувати
 settings.plugins.reveal: Показати у файловому менеджері
@@ -4228,14 +4228,14 @@ settings.subpages.workspaceProjects: Проекти та відкриття
 settings.subpages.workspaceShell: Середовище оболонки
 settings.toolsets.activeBackend: Активно
 settings.toolsets.activeBackendHint: Це ваш активний бекенд
-settings.toolsets.browserRealProfile.description: Копіює ваші вхідні дані та файли cookie з браузеру за замовчуванням у керувану копію, яку використовує агент. Живий профіль ніколи не відкривається напряму. Застосовується до нових сеансів.
-settings.toolsets.browserRealProfile.disabledMessage: Копія профілю буде видалена; нові сеанси використовуватимуть чистий браузер.
+settings.toolsets.browserRealProfile.description: Копіює дані входу й файли cookie з типового браузера в керований знімок, який використовує агент, і виконує з ними вхід у вбудованій вкладці «Браузер». Ваш робочий профіль ніколи не відкривається безпосередньо. Застосовується до нових сеансів.
+settings.toolsets.browserRealProfile.disabledMessage: Знімок профілю буде видалено, а вбудований браузер вийде з облікових записів цього профілю; нові сеанси використовуватимуть чистий браузер.
 settings.toolsets.browserRealProfile.disabledTitle: Реальний профіль браузера вимкнено
 settings.toolsets.browserRealProfile.enabledMessage: Нові сеанси будуть використовувати копію вашого профілю браузеру за замовчуванням.
 settings.toolsets.browserRealProfile.enabledTitle: Реальний профіль браузера увімкнено
 settings.toolsets.browserRealProfile.failedSave: Не вдалося зберегти налаштування реального профілю
 settings.toolsets.browserRealProfile.label: Використовувати мій реальний профіль браузера
-settings.toolsets.browserRealProfile.prompt.body: Дозвольте Гермесу переглядати сторінки зі знімком вашого профілю за замовчуванням, щоб сайти відкривалися вже в увійшовшому стані.
+settings.toolsets.browserRealProfile.prompt.body: Дозвольте Hermes використовувати знімок типового профілю браузера, щоб сайти відкривалися з виконаним входом як для агента, так і у вбудованій вкладці «Браузер».
 settings.toolsets.browserRealProfile.prompt.bulletLiveProfile: Ваш активний профіль браузера ніколи не відкривається безпосередньо.
 settings.toolsets.browserRealProfile.prompt.bulletLocal: Нічого не залишає цей комп'ютер.
 settings.toolsets.browserRealProfile.prompt.bulletSnapshot: Файли cookie та дані входу копіюються до керуваного знімка.
@@ -4514,21 +4514,21 @@ shell.modelOptions.useStandardSpeed: Використовувати станда
 shell.modelOptions.xhigh: Дуже високе
 shell.paneControls: Керування панеллю
 shell.statusbar.agents: Агенти
-shell.statusbar.backend: Backend
-shell.statusbar.backendLabel: backend v{0}
-shell.statusbar.backendVersion: Backend v{0}
-shell.statusbar.branch: branch {0}
+shell.statusbar.backend: Сервер
+shell.statusbar.backendLabel: сервер v{0}
+shell.statusbar.backendVersion: Сервер v{0}
+shell.statusbar.branch: гілка {0}
 shell.statusbar.cacheHitRateTitle: Рівень влучань у кеші промптів за цей сеанс — збережені токени коштують менше, тому вищий рівень означає дешевше використання
-shell.statusbar.clientLabel: client v{0}
+shell.statusbar.clientLabel: клієнт v{0}
 shell.statusbar.closeAgents: Закрити агентів
 shell.statusbar.closeCommandCenter: Закрити командний центр
-shell.statusbar.commit: commit {0}
+shell.statusbar.commit: коміт {0}
 shell.statusbar.commitsBehind: '{0} комітів позаду {1}'
 shell.statusbar.compressions: 'Стиснень: {0}'
-shell.statusbar.connectionCloud: 'Cloud: {0}'
+shell.statusbar.connectionCloud: 'Хмара: {0}'
 shell.statusbar.connectionCloudTooltip: Hermes Cloud · {0}
-shell.statusbar.connectionRemote: 'Remote: {0}'
-shell.statusbar.connectionRemoteTooltip: Remote · {0}
+shell.statusbar.connectionRemote: 'Віддалене з’єднання: {0}'
+shell.statusbar.connectionRemoteTooltip: Віддалене з’єднання · {0}
 shell.statusbar.connectionSsh: 'SSH: {0}'
 shell.statusbar.connectionSshTooltip: SSH · {0}
 shell.statusbar.contextUsage: Використання контексту
@@ -4545,7 +4545,7 @@ shell.statusbar.contextUsagePanel.loading: Завантаження розбив
 shell.statusbar.contextUsagePanel.percentFull: '{0}% повно'
 shell.statusbar.contextUsagePanel.title: Використання контексту
 shell.statusbar.contextUsagePanel.tokenSummary: '{0} / {1} токенів'
-shell.statusbar.cron: Cron
+shell.statusbar.cron: Розклад
 shell.statusbar.customizeTitle: Показати в рядку стану
 shell.statusbar.desktopVersion: Hermes Desktop v{0}
 shell.statusbar.failed: '{0} не вдалося'
@@ -5200,7 +5200,7 @@ statusStack.showStack: Показати стек статусу
 statusStack.stop: Стоп
 statusStack.subagents: '{0} Підсубагенти'
 statusStack.todos: Завдання {0}/{1}
-tips.close: Не показувати цей підказку ще раз
+tips.close: Більше не показувати цю пораду
 tips.items.artifacts.text: Зображення, файли та посилання з кожного сеансу, індексовані в одному місці.
 tips.items.artifacts.title: Все, що створив Hermes
 tips.items.command-palette.text: Сеанси, налаштування, навички та команди всі підпорядковуються палітрі.
@@ -5496,3 +5496,81 @@ zones.zoneCount: '{0} зон'
 zones.zoneEditorTitle: Редактор зон
 zones.zoneMenuLabel: Параметри зони для {0}
 zones.zoneTag: зона {0}
+assistant.mcpSetup.launchCommand: 'Виконує: {0}'
+assistant.mcpSetup.launchCwd: 'Робоча папка: {0}'
+assistant.mcpSetup.launchEnv: 'Змінні середовища: {0}'
+assistant.mcpSetup.launchRemote: 'Підключається до: {0}'
+assistant.thread.contentRefusedNotice: Фільтр безпеки моделі відхилив це повідомлення — спробуйте інший запит.
+messaging.relayLink.badge: Токен бота не потрібен
+messaging.relayLink.copied: Скопійовано
+messaging.relayLink.copy: Копіювати повідомлення
+messaging.relayLink.copyFailed: Не вдалося скопіювати. Натомість введіть {0}.
+messaging.relayLink.expired: Строк дії коду минув до його використання. Отримайте новий код і повторіть спробу.
+messaging.relayLink.intro: '{0} зв’язується з цим агентом через спільного бота Hermes. Прив’яжіть до нього свій обліковий запис {0} і напишіть боту, щоб спілкуватися зі своїм агентом.'
+messaging.relayLink.link: Прив’язати {0}
+messaging.relayLink.linkAnother: Прив’язати інший обліковий запис {0}
+messaging.relayLink.linked: Обліковий запис {0} прив’язано. Напишіть боту, щоб спілкуватися зі своїм агентом.
+messaging.relayLink.linkedAccounts: Прив’язані облікові записи
+messaging.relayLink.managed: Керується через Team Gateway
+messaging.relayLink.managedIntro: Облікові записи цього агента прив’язуються через Nous Portal.
+messaging.relayLink.managedNote: Обмін повідомленнями в цьому розгортанні забезпечує Team Gateway, тому шлюз під час кожного запуску вимикає пряме з’єднання з {0}. Щоб використовувати його разом із ретранслятором, задайте GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true у середовищі шлюзу (пряме з’єднання не дозволяє зменшити кількість запущених екземплярів до нуля й може спричиняти повторну доставку повідомлень).
+messaging.relayLink.noNewAccount: Код більше не діє, а новий обліковий запис не з’явився. Якщо вашого облікового запису {0} немає в списку, отримайте новий код і повторіть спробу.
+messaging.relayLink.open: Відкрити {0}
+messaging.relayLink.openPortal: Прив’язати облікові записи в Nous Portal
+messaging.relayLink.qrAlt: QR-код спільного бота {0}
+messaging.relayLink.refused: '{0} відхилив прив’язування. Отримайте новий код і повторіть спробу.'
+messaging.relayLink.stepOpen: 1. Відскануйте код телефоном або відкрийте бота в {0}.
+messaging.relayLink.stepSend: '2. Надішліть боту це повідомлення з облікового запису, який хочете прив’язати:'
+messaging.relayLink.title: Team Gateway
+messaging.relayLink.unlink: Відв’язати
+messaging.relayLink.unlinkFailed: Не вдалося відв’язати цей обліковий запис
+messaging.relayLink.waiting: Очікуємо, поки бот отримає ваше повідомлення. Код одноразовий.
+preview.web.vaultEmpty: Для цього сайту немає збережених даних входу
+preview.web.vaultFill: Заповнити збережені дані входу
+preview.web.vaultFillFailed: Не вдалося заповнити дані входу
+preview.web.vaultFilled: Заповнено дані {0}. Перевірте форму й увійдіть.
+preview.web.vaultLoadFailed: Не вдалося завантажити збережені дані входу
+preview.web.vaultLoading: Завантаження збережених даних входу…
+preview.web.vaultOpenSettings: Відкрити налаштування сховища облікових даних
+preview.web.vaultPageNotReady: Сторінка ще завантажується. Повторіть спробу після завершення.
+preview.web.vaultTitle: Збережені дані входу для {0}
+preview.web.vaultUnlock: Розблокувати {0}
+settings.gateway.webAccess.startElapsed: 'Минуло: {0}'
+settings.gateway.webAccess.startStages.building: Збираємо вебзастосунок. Це може тривати кілька хвилин.
+settings.gateway.webAccess.startStages.preparing: Готуємо вебзастосунок. Збирання може тривати кілька хвилин.
+settings.gateway.webAccess.startStages.registering: Налаштовуємо вхід через Nous для цієї адреси.
+settings.gateway.webAccess.startStages.restarting: Перезапускаємо шлюз для обслуговування вебзастосунку.
+settings.gateway.webappOauthPaste.description: Якщо вкладка входу зупинилася на адресі, яка не завантажується (цей браузер працює не на комп’ютері шлюзу), вставте цю адресу сюди.
+settings.gateway.webappOauthPaste.failed: Не вдалося завершити вхід
+settings.gateway.webappOauthPaste.finish: Завершити
+settings.gateway.webappOauthPaste.placeholder: http://127.0.0.1:…/webapp/gateway-connections/oauth/callback?…
+settings.gateway.webappOauthPaste.title: Завершити вхід
+settings.model.subagents.routing.daybreakHint: Довірений доступ OpenAI зі зменшеними обмеженнями лише для цього маршруту.
+settings.model.subagents.routing.daybreakLabel: Daybreak
+settings.model.subagents.routing.daybreakNeedsPlugin: Ваш плагін Advanced Delegation ще не підтримує маршрути Daybreak. Оновіть його або вимкніть цю можливість.
+settings.model.subagents.routing.daybreakOff: Вимкнено
+settings.model.subagents.routing.daybreakOn: Увімкнено
+settings.model.subagents.routing.daybreakUnlisted: Ця модель недоступна для Daybreak у вашому обліковому записі. Вимкніть цю можливість або виберіть іншу модель.
+settings.toolsets.browserRealProfile.reimportSignins: Повторно імпортувати дані входу
+settings.toolsets.browserRealProfile.signinsFailed: Не вдалося імпортувати дані входу у вбудований браузер
+settings.toolsets.browserRealProfile.signinsImported: 'У вбудованому браузері виконано вхід за допомогою файлів cookie з профілю вашого браузера: {0}.'
+settings.toolsets.browserRealProfile.signinsImportedTitle: Вхід у вбудованому браузері
+settings.toolsets.browserRealProfile.signinsRemote: Цей сервер працює на іншому комп’ютері, тому його профіль браузера не імпортується у вбудований браузер.
+shell.modelOptions.daybreak: Daybreak
+shell.modelOptions.daybreakFailed: Не вдалося оновити Daybreak
+shell.statusbar.contextUsagePanel.compact.action: Стиснути розмову
+shell.statusbar.contextUsagePanel.compact.busyHint: Спочатку дочекайтеся завершення поточної відповіді або зупиніть її
+shell.statusbar.contextUsagePanel.compact.confirm: Стиснути
+shell.statusbar.contextUsagePanel.compact.hint: Підсумувати попередній контекст, щоб звільнити місце. Продовжуйте цю саму розмову.
+shell.statusbar.contextUsagePanel.compact.question: Стиснути цей чат до короткого підсумку?
+shell.statusbar.contextUsagePanel.compact.questionNamed: Стиснути «{0}» до короткого підсумку?
+shell.statusbar.contextUsagePanel.compact.working: Стискаємо…
+skills.plugins.autoUpdate: Автооновлення
+skills.plugins.autoUpdateFailed: Не вдалося змінити автооновлення плагіна
+skills.plugins.autoUpdateTip: Автоматично застосовувати оновлення плагінів під час перевірки шлюзом (кожні {0} год). Оновлений код завантажується в нових сеансах.
+skills.plugins.updateAll: Оновити всі
+skills.plugins.updateAllDone: 'Оновлено: {0}, потребують перевірки: {1}, помилок: {2}'
+skills.plugins.updateAllFailed: Не вдалося оновити плагіни
+skills.plugins.updateAllNone: Усі плагіни актуальні
+skills.plugins.updateAllTip: Перевірити всі встановлені плагіни й застосувати оновлення, що не потребують перевірки
+skills.plugins.updatingAll: Оновлюємо…

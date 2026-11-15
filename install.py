@@ -8,7 +8,7 @@ import tempfile
 from datetime import datetime, timezone
 from uuid import uuid4
 
-NAME = "hermes-lang-uk-sms"
+NAME = "hermes-lang-uk"
 ROOT = Path(__file__).resolve().parent
 FILES = ("plugin.yaml", "LICENSE", "NOTICE.txt", "coverage.json",
          "locales/uk.yaml", "locales/uk.tui.yaml", "locales/uk.desktop.yaml",
@@ -94,7 +94,7 @@ def main():
     except (OSError, ValueError) as exc:
         parser.exit(1, f"Installation failed / Помилка встановлення: {exc}\n")
     print("Files installed / Файли встановлено. Enable the plugin in Hermes / Увімкніть плагін у Hermes.")
-    print("CLI: hermes plugins enable hermes-lang-uk-sms")
+    print("CLI: hermes plugins enable hermes-lang-uk")
     print("CLI: hermes config set display.language uk")
     print("Desktop: enable the plugin, select Ukrainian, then restart / Увімкніть плагін, виберіть Українську та перезапустіть.")
     if backup:

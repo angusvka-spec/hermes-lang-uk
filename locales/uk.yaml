@@ -1,3 +1,5 @@
+%YAML 1.1
+---
 approval:
   dangerous_header: '⚠️  НЕБЕЗПЕЧНА КОМАНДА: {description}'
   choose_long: '      [o]один раз  |  [s]сеанс  |  [a]завжди  |  [d]відхилити'
@@ -224,18 +226,18 @@ gateway:
     truncated_suffix: … (скорочено; використовуйте `hermes kanban …` у терміналі для повного виводу)
     no_output: (немає виводу)
     wake:
-      completed: completed
+      completed: завершено
       gave_up: 'спроби припинено: вичерпано кількість повторів'
       crashed: 'помилка: робочий процес завершився; диспетчер повторить спробу'
       timed_out: час очікування минув; диспетчер повторить спробу
-      blocked: blocked; needs attention
+      blocked: заблоковано; потрібна увага
       review_requested: передано на перевірку; реалізацію завершено
       changes_requested: за результатами перевірки потрібні зміни (BLOCK); реалізацію не схвалено
       block_loop_detected: після повторних блокувань передано на розгляд; потрібна увага координатора
-      status_default: status changed
+      status_default: стан змінено
       status_joiner: ', '
       message: "[kanban] Завдання {task_id}: {status}.\nНазва: {title}\nВиконавець: @{assignee}\nДошка: {board}\n\nПеревірте результат або визначте наступний крок."
-      handoff: 'Result: {summary}'
+      handoff: 'Результат: {summary}'
       review_detail: "Зауваження до перевірки: {reason}\nПерегляньте наявну картку й поточну перевірку та поверніть роботу до того самого завдання реалізації. Не вважайте цей статус BLOCK схваленням і не створюйте дубліката завдання."
       guidance: Це автоматичне сповіщення про стан завдання, а не запит на повторне розбиття роботи. Перед створенням наступних завдань перегляньте поточну дошку; не створюйте повторно наявні завдання або графи.
     ping:
@@ -433,11 +435,11 @@ gateway:
   status:
     header: 📊 **Стан Hermes Gateway**
     matrix_scope_header: '**Область Matrix:**'
-    matrix_scope_room: '  room: {room}'
-    matrix_scope_room_id: '  room_id: {room_id}'
-    matrix_scope_thread: '  thread_id: {thread_id}'
-    matrix_scope_mode: '  session_scope: {scope}'
-    matrix_scope_key: '  session_key: {session_key}'
+    matrix_scope_room: '  кімната: {room}'
+    matrix_scope_room_id: '  ідентифікатор кімнати: {room_id}'
+    matrix_scope_thread: '  ідентифікатор гілки: {thread_id}'
+    matrix_scope_mode: '  область сеансу: {scope}'
+    matrix_scope_key: '  ключ сеансу: {session_key}'
     session_id: '**ID сесії:** `{session_id}`'
     title: '**Назва:** {title}'
     created: '**Створено:** {timestamp}'
@@ -486,8 +488,6 @@ gateway:
     root_new: "Щоб почати новий паралельний чат з Hermes, відкрийте topic All Messages угорі інтерфейсу бота й надішліть там будь-яке повідомлення. Telegram створить для нього новий topic.\n\nКожен topic — це незалежний сеанс Hermes. Використовуйте /new усередині наявного topic лише якщо хочете замінити його поточний сеанс."
     new_header: "У цьому topic розпочато новий сеанс Hermes.\n\nПорада: для паралельної роботи відкрийте All Messages і надішліть там повідомлення, щоб створити окремий topic, замість /new тут. /new замінює сеанс, прив'язаний до поточного topic."
     help: "/topic — увімкнути багатосеансний режим у приватному чаті (один бот, багато паралельних чатів)\n\nВикористання:\n  /topic             Увімкнути режим topic або показати стан, якщо вже ввімкнено\n  /topic help        Показати це повідомлення\n  /topic off         Вимкнути режим topic і скинути прив'язки\n  /topic <id>        Усередині topic: відновити попередній сеанс за ID\n\nЯк це працює:\n1. Виконайте /topic один раз у цьому приватному чаті — Hermes перевірить, що в BotFather\n   увімкнено Threads Settings, і ввімкне багатосеансний режим.\n2. Натисніть All Messages угорі бота й надішліть будь-яке повідомлення.\n   Telegram створить для нього новий topic; кожен topic —\n   незалежний сеанс Hermes (нова історія, новий контекст).\n3. Кореневий приватний чат стає системним лобі — надсилайте туди /topic, /status,\n   /help, /usage. Звичайні запити пишіть у topic.\n4. /new усередині topic скидає лише сеанс цього topic.\n5. /topic <id> усередині topic відновлює в нього старий сеанс."
-    system_topic_name: Система
-    system_topic_intro: Системний topic для команд і стану Hermes.
     setup_image_caption: BotFather → Bot Settings → Threads Settings
     no_chat_id: Не вдалося визначити ID чату.
     mode_not_enabled: Багатосеансний режим topic для цього чату зараз не ввімкнено.
@@ -631,6 +631,11 @@ gateway:
     text_choice_joiner: ', '
     text_choice_last: ", або {choice}.\n"
     text_body: "{heading}\n```\n{command}\n```\n{reason_label}: {reason}\n\n"
+    not_requester: Відповісти на цей запит може лише {requester}.
+    not_requester_admins_only: Відповісти на цей запит може лише адміністратор або зазначений погоджувач.
+    text_prompt_deny_only: Повний запит на погодження задовгий для цієї платформи, тому доступна лише відмова. Перегляньте його в CLI або Desktop.
+    truncated_deny_only: Попередній перегляд скорочено ({total} символів), а повну команду тут показати неможливо, тому доступна лише відмова. Перегляньте її в CLI або Desktop.
+    truncated_full_above: 'Попередній перегляд скорочено: повна команда ({total} символів) наведена в повідомленні вище.'
   notify:
     media_kind:
       audio: аудіо
@@ -973,9 +978,7 @@ platform:
     approved: ✅ Схвалено.
     denied: ❌ Відхилено.
     approval_expired: ⌛ Час схвалення минув — команду не виконано (час уже вичерпано або її вирішено в іншому місці).
-  yuanbao:
-    slow_response_notice: Це завдання трохи складніше — я ще працюю над ним, зачекайте, будь ласка...
-    owner_command_denied: ⚠️ {command} доступна лише творцеві в режимі приватного чату
+  yuanbao: {}
   shared:
     truncated_suffix: "\n...(скорочено)"
     unknown: невідомо
@@ -1391,6 +1394,12 @@ platform:
     media:
       gif_downgraded: '[GIF надіслано як файл]'
       gif_downgraded_caption: "[GIF надіслано як файл]\n{caption}"
+    clarify:
+      awaiting_typed: Очікуємо текстову відповідь від {user}…
+      other: ✏️ Інше (введіть відповідь)
+      title: Hermes потребує вашої відповіді
+    picker:
+      apply_error: 'Помилка застосування вибору: {error}'
   google_chat:
     clarify:
       other_button: Інше / ввести відповідь
@@ -1699,6 +1708,8 @@ slash:
     description: Завантажити звіт налагодження (відомості про систему + журнали) й отримати посилання для обміну
   quit:
     description: Вийти з CLI (--delete також видаляє історію сеансу)
+  rewind:
+    description: Повернутися до попереднього запиту, змінити й надіслати знову або створити відгалуження (Esc Esc)
 cli:
   modern:
     thought_for: Міркував {seconds} с
@@ -1711,7 +1722,7 @@ cli:
     hint_stop: стоп
     hint_commands: команди
     hint_files: файли
-    hint_shell: shell
+    hint_shell: оболонка
     placeholder_busy_steer: пишіть, щоб спрямувати цей хід · Tab ставить у чергу на потім
     placeholder_busy_interrupt: пишіть, щоб перенаправити цей хід · Tab ставить у чергу на потім
     placeholder_busy_queue: пишіть, щоб поставити повідомлення в чергу після цього ходу
@@ -2169,6 +2180,7 @@ cli:
     shutting_down: Завершення роботи… (закриття сеансу)
     session_deleted: ✓ Сеанс {session_id} видалено
     session_delete_missing: ✗ Сеанс {session_id} не знайдено для видалення
+    vscode_images_hint: 'VS Code може показувати тут зображення в повній роздільності: увімкніть terminal.integrated.enableImages у налаштуваннях.'
   voice:
     err_termux_app_missing: "Виявлено пакет команд Termux:API, але Android-застосунок відсутній.\nВстановіть/оновіть Android-застосунок Termux:API, а потім повторіть /voice on."
     err_mic_access: "Голосовому режиму потрібен доступ до мікрофона.\nВиконайте pkg install termux-api і встановіть Android-застосунок Termux:API, а потім повторіть /voice on."
@@ -2616,12 +2628,13 @@ cli:
     goal_turns: ⊙ ціль {used}/{max}
     goal: ⊙ ціль
     ctx_pinned: ' закріплено'
-    ctx_unknown: ctx --
+    ctx_unknown: контекст --
     yolo_badge: ⚠ YOLO
     stash_header_one: 📌 Схованка ({count} елемент)
     stash_header_other: 📌 Схованка ({count} елементів)
     stash_footer: ↑↓ Enter=відновити  D=видалити  Esc
     stash_footer_compact: ↑↓ ⏎ D Esc
+    ctx_fallback: ' резервний'
   stream:
     busy_skills_search: Пошук навичок...
     busy_skills_browse: Завантаження навичок...
@@ -3052,7 +3065,7 @@ cli:
       checking: Перевірка віддаленого налагодження браузера Chromium за адресою {url}...
       status_gateway_default: "🌐 Браузер: типовий браузер шлюзу (немає активного CDP-з'єднання)"
     heartbeat:
-      label: Heartbeats
+      label: Періодичні перевірки
       paused: '⏸ Heartbeat призупинено: {prompt}'
       none_set: Heartbeat не налаштовано.
       none_to_resume: Немає heartbeat для відновлення.
@@ -3160,9 +3173,9 @@ cli:
     not_found: (не знайдено)
     microsoft_entra_id: Microsoft Entra ID
     google_vertex_oauth: Google OAuth (Vertex AI)
-    key_cmd_token: key_cmd token (command)
+    key_cmd_token: токен key_cmd (команда)
     minimax_oauth: MiniMax OAuth
-    token_provider: Token provider
+    token_provider: Постачальник токена
     api_key_not_set: Не задано!
     value_not_set: не задано
     section_model: Модель
@@ -3360,6 +3373,20 @@ cli:
     sweep_archived_removed: заархівовано + видалено → {ref}
     sweep_archived_kept: заархівовано, збережено ({reason}) → {ref}
     discarded: 'Робоче дерево видалено, зміни відкинуто: {path}'
+  backtrack:
+    edit_cancelled: ↺ Повернення скасовано; нічого не видалено.
+    editing_hint: ↺ Редагування запиту {number} — Enter повертає сюди й надсилає · Esc Esc скасовує
+    forked: ⑂ Створено відгалуження перед запитом {number}; початковий сеанс {parent} не змінено. Відредагуйте запит нижче й натисніть Enter.
+    invalid: (._.) Немає запиту {value} — виберіть від 1 до {total}.
+    keys_hint: Перегляд розмови · ↑↓/jk прокручування · ←→/hl запити · ↵ редагувати · f відгалуження · Esc назад
+    no_previous: Немає попереднього повідомлення для редагування.
+    nothing: (._.) Немає попередніх запитів для повернення.
+    prime_hint: натисніть Esc ще раз, щоб редагувати попереднє повідомлення
+    rewind_failed: '(x_x) Не вдалося повернутися; історію не змінено: {error}'
+    rewound: '↺ Повернуто до запиту {number} (повідомлень в архіві: {count}); надсилаємо змінений запит.'
+    target_changed: (x_x) Сеанс змінився після вибору запиту {number}; нічого не видалено. Змінений текст повернуто в поле введення.
+    title: ↺ Розмова — виберіть запит для редагування
+    usage: 'Використання: /rewind [N | fork N]'
 display:
   verb:
     web_search: Шукає в інтернеті
@@ -3953,3 +3980,7 @@ plan_usage:
   large_notice_limit: 'Велика модель: досягнуто {name} ({resets}).'
   large_notice_limit_stops: 'Велика модель: досягнуто {name} ({resets}), до скидання вона не запуститься.'
   large_notice_percent: 'Велика модель: витрачає більше ліміту плану на повідомлення. Місячний ліміт великих моделей: використано {percent}.'
+shared:
+  undo_rollback:
+    list: '↶ Файли, змінені у скасованих кроках: {files}. Виконайте /rollback, щоб переглянути контрольні точки й відновити файли.'
+    more: +ще {count}

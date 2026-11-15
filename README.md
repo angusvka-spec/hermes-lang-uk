@@ -1,19 +1,19 @@
-# Ukrainian for Hermes
+# Ukrainian for Hermes Agent
 
 **Слава Україні! 🇺🇦 — Glory to Ukraine!**
 
-[Українська інструкція](README.uk.md) · [Download](https://github.com/angusvka-spec/hermes-lang-uk-sms/releases/latest) · MIT license
+[Українська інструкція](README.uk.md) · [Download](https://github.com/angusvka-spec/hermes-lang-uk/releases/latest) · MIT license
 
 A Ukrainian language pack for **Hermes Agent CLI, TUI and Hermes Desktop**.
 This is an add-on for an existing Hermes installation, not a separate Hermes application.
-It includes 3,515 core messages, 1,390 TUI messages and 5,521 Desktop catalog entries.
+It includes 3,538 core messages, 1,445 TUI messages and 5,597 Desktop catalog entries.
 Some upstream Hermes interfaces already include Ukrainian; this pack supplies terminology
 adjustments and a complete Desktop companion that also works without a cached gateway catalog.
 
 ## Requirements
 
-- Hermes Agent **0.22.6 or later**, with language-pack support. Compatibility is tested
-  against upstream commit `f0d94882e89ab8d4098b5bb2f166adfb9ee0a0ab` (release 0.22.6).
+- Hermes Agent **0.23.1 or later**, with language-pack support. Compatibility is tested
+  against upstream commit `3b421578588243f920886e6fe79a6faa87ea026e` (release 0.23.1).
   Later releases may introduce new keys and show English fallback text.
 - Hermes Desktop must expose the `ctx.i18n.registerAppLocale` plugin API.
 - Git is needed for installation from GitHub. The offline installer instead needs Python 3.10+.
@@ -25,7 +25,7 @@ adjustments and a complete Desktop companion that also works without a cached ga
 2. Paste this repository URL:
 
    ```text
-   https://github.com/angusvka-spec/hermes-lang-uk-sms
+   https://github.com/angusvka-spec/hermes-lang-uk
    ```
 
 3. Review the package and install **both components** when prompted: the agent language
@@ -42,8 +42,8 @@ Review the package when prompted; do not disable security scanning.
 Run these commands in a terminal where `hermes` is available:
 
 ```sh
-hermes plugins install https://github.com/angusvka-spec/hermes-lang-uk-sms
-hermes plugins enable hermes-lang-uk-sms
+hermes plugins install https://github.com/angusvka-spec/hermes-lang-uk
+hermes plugins enable hermes-lang-uk
 hermes config set display.language uk
 ```
 
@@ -54,7 +54,7 @@ An existing `HERMES_LANGUAGE` environment setting can override the selected lang
 
 ## Offline / ZIP installation
 
-1. Download the versioned ZIP and `SHA256SUMS.txt` from [Releases](https://github.com/angusvka-spec/hermes-lang-uk-sms/releases/latest).
+1. Download the versioned ZIP and `SHA256SUMS.txt` from [Releases](https://github.com/angusvka-spec/hermes-lang-uk/releases/latest).
 2. Extract the ZIP outside your Hermes data directory. Close Hermes before replacing a plugin.
 3. **Windows:** with Python 3.10+ installed, double-click `INSTALL.cmd`.
    **macOS/Linux:** run `python3 install.py` from the extracted folder.
@@ -64,7 +64,7 @@ An existing `HERMES_LANGUAGE` environment setting can override the selected lang
    python install.py --home "/path/to/your/hermes-home"
    ```
 
-5. Enable `hermes-lang-uk-sms` in Hermes, select **Українська**, and restart it.
+5. Enable `hermes-lang-uk` in Hermes, select **Українська**, and restart it.
    CLI users can run the last two commands in the CLI section.
 
 The installer respects `HERMES_HOME`. Otherwise it uses `%LOCALAPPDATA%\hermes` on
@@ -75,7 +75,7 @@ credentials, conversations and other plugins untouched. Existing versions are ba
 up under `language-pack-backups/` in the selected Hermes home; a write failure restores them.
 The installer does not enable the plugin or change your chosen language automatically.
 
-Verify the ZIP on Windows with `Get-FileHash .\hermes-lang-uk-sms-0.4.0.zip -Algorithm SHA256`,
+Verify the ZIP on Windows with `Get-FileHash .\hermes-lang-uk-0.5.0.zip -Algorithm SHA256`,
 on Linux with `sha256sum -c SHA256SUMS.txt`, or on macOS with `shasum -a 256 -c SHA256SUMS.txt`.
 
 ## Updating and removing
@@ -85,7 +85,7 @@ installer. To stop using the pack, switch the interface language to English, dis
 the plugin in Hermes, then uninstall it using the Plugins interface. Keep the backup
 until you have confirmed the update works. The offline installation can be restored
 while Hermes is closed by moving its backed-up `agent` and `desktop` folders back to
-`plugins/hermes-lang-uk-sms` and `desktop-plugins/hermes-lang-uk-sms` respectively.
+`plugins/hermes-lang-uk` and `desktop-plugins/hermes-lang-uk` respectively.
 
 ## Troubleshooting and limits
 
@@ -108,3 +108,7 @@ Hermes or accessing this GitHub repository may itself require network access.
 See [verification](docs/VERIFICATION.md), [development](docs/DEVELOPMENT.md) and
 [attribution](NOTICE.txt). Contributions should contain UI translations only;
 never attach real conversations, keys, local configuration or personal documents.
+
+## Earlier installations
+
+If an earlier version is installed under the former package name, disable and uninstall that version through Hermes before enabling `hermes-lang-uk`. Do not enable two Ukrainian packs together. This release requires Hermes 0.23.1 or later.

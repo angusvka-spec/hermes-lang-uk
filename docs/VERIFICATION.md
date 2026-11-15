@@ -1,49 +1,48 @@
-# Verification / Перевірка — 0.4.0
+# Verification / Перевірка — 0.5.0
 
-Baseline: upstream Hermes release 0.22.6, commit
-`f0d94882e89ab8d4098b5bb2f166adfb9ee0a0ab`. Local verification: 5 November 2026, Windows.
+Verified on 15 November 2026, Windows, against the official NousResearch Hermes Agent
+release v0.23.1, commit `3b421578588243f920886e6fe79a6faa87ea026e`.
 
 | Check | Result |
 | --- | --- |
-| Core catalog | 3,515 keys; no missing/unknown keys or placeholder mismatches |
-| TUI catalog | 1,390 keys; no missing/unknown keys or placeholder mismatches |
-| Desktop YAML | 5,498 text templates; no unknown keys or placeholder mismatches |
-| Desktop companion | All 5,521 upstream entries have usable types; real registry restores function templates |
-| Node unit tests | 5 tests passed |
-| Offline installer | 4 tests passed: install/update, data preservation, refusals, rollback |
-| Released ZIP | Extracted and installed successfully from a Ukrainian path; config preserved; required instructions present |
-| Official Hermes plugin validation | 16 checks passed; 2 warnings explained below |
-| Real Hermes plugin loading | Core, TUI, Desktop catalogs loaded; Ukrainian text and named arguments verified |
-| Real Desktop registry | Passed without backend, backend first, backend last; navigation, types and positional formatting checked |
-| Secret scan | Gitleaks 8.30.1: no leaks found in the prepared repository |
+| Core catalog | 3,538 keys; no missing/unknown keys or placeholder mismatches |
+| TUI catalog | 1,445 keys; no missing/unknown keys or placeholder mismatches |
+| Desktop YAML | 5,574 templates; no unknown keys or placeholder mismatches |
+| Desktop companion | All 5,597 upstream entries covered with usable types |
+| Node unit tests | 6 tests passed |
+| Python tests | 5 tests passed: install/update, preservation, refusal, rollback, release ZIP |
+| Official Hermes validator | All 16 checks passed; 2 warnings described below |
+| Actual Hermes plugin loading | All three catalogs loaded; Ukrainian text and named arguments verified |
+| Actual Desktop registry | Passed without backend, backend first and backend last, all 5,597 types and formatting |
+| Public content audit | Tracked working files and both previous commits checked for service-specific material and common secret formats; no matches |
+| Release payload | Explicit 15-file allowlist; ZIP extracted and installed from a Ukrainian path |
 
-The official validator warns that there is no Python `__init__.py` to probe (normal
-for a manifest-only language pack), and its text scanner flags translated UI help
-about SSH directories and `sudo`. These are catalog strings. The companion has no
-imports, shell execution or filesystem/network API calls; it registers locale data.
-Security scanning has not been disabled or bypassed.
+The validator warns about the absence of Python `__init__.py` (normal for a
+language-only plugin) and translated help strings mentioning SSH directories and
+`sudo`. These are UI catalog strings, not executed commands. No security check
+was disabled. The Desktop component only registers locale data through the
+public SDK and requests no capabilities. No models, prompts for service reports,
+work documents, user configuration, credentials or conversations are included.
 
-GitHub Actions checks Windows and Linux separately. Consult the Actions tab for the
-actual run status; this document does not replace the CI result.
-The published ZIP contains only the explicit public payload from `scripts/build.py`.
-The Git repository begins with a clean history rather than a copy of a personal Hermes home.
+The backend integration used the official v0.23.1 source with an isolated synthetic
+Hermes home. The Desktop registry check bundled the actual registry, locale catalogs
+and shared formatter. Only the field-label/description exports were extracted from
+settings constants to avoid importing unrelated UI dependencies. It checked three
+backend registration orders. The full graphical application and a live model were
+not launched. No private Hermes home was accessed.
 
-Limitations: no full human editorial review of every generated translation; no macOS
-runtime test; no guarantee that newly added keys in future Hermes versions are covered.
-Integration checks exercise the actual backend and Desktop registry without opening
-the full graphical application or using a live model. The installer leaves language
-selection and plugin enablement to Hermes. The source pack needs no build at install time.
+CI runs separately on Windows and Linux. The Actions result is the authority for
+that run, not this document. macOS has not been tested.
 
-## Українською
+## Межі перевірки
 
-Перевірено повноту каталогів, параметри повідомлень, реєстрацію мови у справжньому
-механізмі Desktop, завантаження плагіна Hermes, установлення та відновлення після збою.
-Для тестів використано ізольовані папки із синтетичними даними. Gitleaks не знайшов
-секретів у підготовленому репозиторії. Приватні конфігурації, розмови й документи
-до публічного пакета не включені.
+Повнота перекладу підтверджена для ключів офіційного випуску 0.23.1. Нові повідомлення
+перекладено, знайдені англійські написи й окремі мовні помилки виправлено. Повну ручну
+вичитку всіх речень не виконано; машинно перекладені фрази можуть потребувати редактури.
+Технічні назви, команди, URL і назви продуктів збережені, де це потрібно.
+Мовний пакет перекладає інтерфейс; відповіді моделі, довільні журнали й вивід інструментів
+не є його каталогами. Майбутні версії Hermes можуть додати нові ключі.
 
-Два попередження Hermes пояснені вище: відсутність виконуваного Python-модуля та
-згадки SSH/`sudo` в текстах довідки. Обмеження: переклад не пройшов повної ручної
-вичитки, macOS не перевірено, нові версії Hermes можуть додати неперекладені написи.
-Повне графічне вікно в цих тестах не запускалося. Мову та ввімкнення плагіна потрібно
-вибрати в Hermes після встановлення.
+Перевірено поточні відстежувані файли та обидва попередні коміти: службових шаблонів
+СМС, довідок, матеріалів ДКА/ГУНП і збігів із перевіреними форматами секретів не знайдено.
+Це цільова перевірка, а не гарантія виявлення будь-якого можливого секрету.

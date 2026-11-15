@@ -32,7 +32,7 @@ def validate():
                 errors.append(f"{surface}: placeholder mismatch at {key}")
         coverage[surface] = {"yaml_keys": len(actual), "missing": missing, "unknown": unknown}
     manifest = load_yaml(ROOT / "plugin.yaml")
-    if manifest.get("name") != "hermes-lang-uk-sms" or manifest.get("provides_locales") != [{"id": "uk", "endonym": "Українська", "rtl": False}]:
+    if manifest.get("name") != "hermes-lang-uk" or manifest.get("provides_locales") != [{"id": "uk", "endonym": "Українська", "rtl": False}]:
         errors.append("Invalid language-pack manifest")
     print(json.dumps({"coverage": coverage, "errors": errors}, ensure_ascii=True, indent=2))
     if errors:

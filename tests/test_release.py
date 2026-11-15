@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class ReleaseTests(unittest.TestCase):
     def test_archive_is_public_payload_and_installs_from_unicode_path(self):
         version = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
-        archive = ROOT / "dist" / f"hermes-lang-uk-sms-{version}.zip"
+        archive = ROOT / "dist" / f"hermes-lang-uk-{version}.zip"
         self.assertTrue(archive.is_file(), "Run python scripts/build.py before the tests")
         with tempfile.TemporaryDirectory(prefix="hermes-uk-release-") as temporary:
             work = Path(temporary)
@@ -27,7 +27,7 @@ class ReleaseTests(unittest.TestCase):
                     self.assertNotIn(".hermes-package.json", Path(member).parts)
                     self.assertFalse(member.endswith((".db", ".log", ".exe", ".pyc")))
                 bundle.extractall(extracted)
-            package = extracted / f"hermes-lang-uk-sms-{version}"
+            package = extracted / f"hermes-lang-uk-{version}"
             home = work / "Дані Hermes"
             home.mkdir()
             original = b"display:\n  language: en\n"
@@ -37,7 +37,7 @@ class ReleaseTests(unittest.TestCase):
                                  env={**os.environ, "PYTHONUTF8":"1"})
             self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
             self.assertEqual((home / "config.yaml").read_bytes(), original)
-            self.assertEqual((home / "desktop-plugins/hermes-lang-uk-sms/plugin.js").read_bytes(), (ROOT / "desktop/plugin.js").read_bytes())
+            self.assertEqual((home / "desktop-plugins/hermes-lang-uk/plugin.js").read_bytes(), (ROOT / "desktop/plugin.js").read_bytes())
             self.assertIn("hermes plugins enable", run.stdout)
             for link in ("docs/VERIFICATION.md", "docs/DEVELOPMENT.md", "README.uk.md", "README.md"):
                 self.assertTrue((package / link).is_file())

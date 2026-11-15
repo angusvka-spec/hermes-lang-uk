@@ -12,3 +12,4 @@ logs/
 sessions/
 backups/
 .hermes-package.json
+.tools/

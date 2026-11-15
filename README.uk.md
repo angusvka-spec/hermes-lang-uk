@@ -2,7 +2,7 @@
 
 **Слава Україні! 🇺🇦**
 
-[English instructions](README.md) · [Завантажити](https://github.com/angusvka-spec/hermes-lang-uk-sms/releases/latest) · Ліцензія MIT
+[English instructions](README.md) · [Завантажити](https://github.com/angusvka-spec/hermes-lang-uk/releases/latest) · Ліцензія MIT
 
 Український мовний пакет для **командного інтерфейсу Hermes Agent (CLI),
 термінального інтерфейсу (TUI) та програми Hermes Desktop**.
@@ -13,8 +13,8 @@
 
 ## Що потрібно
 
-- Hermes Agent **0.22.6 або новіший** із підтримкою мовних пакетів. Сумісність перевірено
-  з версією 0.22.6, коміт `f0d94882e89ab8d4098b5bb2f166adfb9ee0a0ab`.
+- Hermes Agent **0.23.1 або новіший** із підтримкою мовних пакетів. Сумісність перевірено
+  з версією 0.23.1, коміт `3b421578588243f920886e6fe79a6faa87ea026e`.
   Новіші версії можуть мати додаткові написи, які відображатимуться англійською.
 - Для Desktop потрібна підтримка плагінів з API `ctx.i18n.registerAppLocale`.
 - Для встановлення з GitHub потрібен Git. Для встановлення з ZIP — Python 3.10 або новіший.
@@ -27,7 +27,7 @@
 2. Вставте адресу:
 
    ```text
-   https://github.com/angusvka-spec/hermes-lang-uk-sms
+   https://github.com/angusvka-spec/hermes-lang-uk
    ```
 
 3. Перегляньте склад пакета й установіть **обидва компоненти**: мовні каталоги агента
@@ -45,8 +45,8 @@
 У терміналі, де доступна команда `hermes`, виконайте:
 
 ```sh
-hermes plugins install https://github.com/angusvka-spec/hermes-lang-uk-sms
-hermes plugins enable hermes-lang-uk-sms
+hermes plugins install https://github.com/angusvka-spec/hermes-lang-uk
+hermes plugins enable hermes-lang-uk
 hermes config set display.language uk
 ```
 
@@ -57,7 +57,7 @@ CLI/TUI. Компонент Desktop установіть через програ
 
 ## Установлення із ZIP без завантажень під час установлення
 
-1. У розділі [Releases — випуски](https://github.com/angusvka-spec/hermes-lang-uk-sms/releases/latest)
+1. У розділі [Releases — випуски](https://github.com/angusvka-spec/hermes-lang-uk/releases/latest)
    завантажте ZIP потрібної версії та файл `SHA256SUMS.txt`.
 2. Розпакуйте архів поза папкою даних Hermes. Перед заміною плагіна закрийте Hermes.
 3. **Windows:** за наявності Python 3.10+ двічі натисніть `INSTALL.cmd`.
@@ -68,7 +68,7 @@ CLI/TUI. Компонент Desktop установіть через програ
    python install.py --home "/шлях/до/папки-даних-Hermes"
    ```
 
-5. У Hermes увімкніть плагін `hermes-lang-uk-sms`, виберіть **Українська** та перезапустіть програму.
+5. У Hermes увімкніть плагін `hermes-lang-uk`, виберіть **Українська** та перезапустіть програму.
    Для командного інтерфейсу використайте дві останні команди з попереднього розділу.
 
 Установник враховує `HERMES_HOME`. За відсутності цього параметра він використовує
@@ -80,7 +80,7 @@ CLI/TUI. Компонент Desktop установіть через програ
 Автоматично плагін не вмикається й вибрана мова не змінюється.
 
 Для перевірки архіву у Windows виконайте
-`Get-FileHash .\hermes-lang-uk-sms-0.4.0.zip -Algorithm SHA256` і порівняйте результат
+`Get-FileHash .\hermes-lang-uk-0.5.0.zip -Algorithm SHA256` і порівняйте результат
 із `SHA256SUMS.txt`. У Linux: `sha256sum -c SHA256SUMS.txt`.
 У macOS: `shasum -a 256 -c SHA256SUMS.txt`.
 
@@ -90,8 +90,8 @@ CLI/TUI. Компонент Desktop установіть через програ
 установник. Для припинення використання виберіть англійську мову, вимкніть плагін,
 потім видаліть його через розділ плагінів Hermes. Зберігайте резервну копію до перевірки оновлення.
 Для відновлення після встановлення із ZIP закрийте Hermes та поверніть резервні папки
-`agent` і `desktop` на місце `plugins/hermes-lang-uk-sms` та
-`desktop-plugins/hermes-lang-uk-sms` відповідно.
+`agent` і `desktop` на місце `plugins/hermes-lang-uk` та
+`desktop-plugins/hermes-lang-uk` відповідно.
 
 ## Якщо щось не працює та відомі обмеження
 
@@ -117,3 +117,7 @@ CLI/TUI. Компонент Desktop установіть через програ
 Дивіться [результати перевірки](docs/VERIFICATION.md), [інструкцію розробника](docs/DEVELOPMENT.md)
 та [походження перекладів](NOTICE.txt). У внесках публікуйте лише переклади;
 не додавайте справжні розмови, ключі, особисті налаштування чи документи.
+
+## Перехід із попередньої версії
+
+Якщо старий пакет установлено під попередньою назвою, вимкніть і видаліть його через Hermes перед увімкненням `hermes-lang-uk`. Не вмикайте одночасно два українські мовні пакети. Цей випуск потребує Hermes 0.23.1 або новішого.
