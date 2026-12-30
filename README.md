@@ -6,14 +6,14 @@
 
 A Ukrainian language pack for **Hermes Agent CLI, TUI and Hermes Desktop**.
 This is an add-on for an existing Hermes installation, not a separate Hermes application.
-It includes 3,538 core messages, 1,445 TUI messages and 5,597 Desktop catalog entries.
+It includes 3,704 core messages, 1,482 TUI messages and 8,032 Desktop catalog entries.
 Some upstream Hermes interfaces already include Ukrainian; this pack supplies terminology
 adjustments and a complete Desktop companion that also works without a cached gateway catalog.
 
 ## Requirements
 
 - Hermes Agent **0.23.1 or later**, with language-pack support. Compatibility is tested
-  against upstream commit `3b421578588243f920886e6fe79a6faa87ea026e` (release 0.23.1).
+  against upstream commit `d8778557d325ba4ad5c7da02ec9717c7e7b72e66` (release 1.1.2).
   Later releases may introduce new keys and show English fallback text.
 - Hermes Desktop must expose the `ctx.i18n.registerAppLocale` plugin API.
 - Git is needed for installation from GitHub. The offline installer instead needs Python 3.10+.
@@ -29,7 +29,8 @@ adjustments and a complete Desktop companion that also works without a cached ga
    ```
 
 3. Review the package and install **both components** when prompted: the agent language
-   catalogs and the Desktop companion. Enable the plugin if it is disabled.
+   catalogs and the Desktop companion. Turn on **both switches**: recent Hermes releases
+   leave the Desktop companion off after installation, and part of the UI stays English without it.
 4. In the interface language setting, select **Українська**, then restart Hermes Desktop.
 
 Menu labels may differ by Hermes version. No plugin capabilities are requested.
@@ -75,7 +76,7 @@ credentials, conversations and other plugins untouched. Existing versions are ba
 up under `language-pack-backups/` in the selected Hermes home; a write failure restores them.
 The installer does not enable the plugin or change your chosen language automatically.
 
-Verify the ZIP on Windows with `Get-FileHash .\hermes-lang-uk-0.5.0.zip -Algorithm SHA256`,
+Verify the ZIP on Windows with `Get-FileHash .\hermes-lang-uk-0.6.0.zip -Algorithm SHA256`,
 on Linux with `sha256sum -c SHA256SUMS.txt`, or on macOS with `shasum -a 256 -c SHA256SUMS.txt`.
 
 ## Updating and removing
@@ -98,7 +99,7 @@ while Hermes is closed by moving its backed-up `agent` and `desktop` folders bac
 - **Offline installer cannot find Hermes:** start Hermes once, or use `--home` with its actual data directory.
 - This translates static UI text. Model answers, tool output, logs, web dashboard,
   and slash-command names are not translated by this pack. Ask the model to answer in Ukrainian separately.
-- Desktop text includes generated translations. **Not every sentence has been reviewed by a human.**
+- Desktop text was translated and edited with AI assistance. **Not every sentence has been reviewed by a human.**
   Complete key coverage is not a guarantee of perfect wording. New Hermes releases may need an updated pack.
 - Offline installer tests and upstream integration checks were run on Windows.
   See the repository's Actions tab for Windows/Linux CI results. macOS has not been tested.

@@ -44,7 +44,7 @@ and produces a ZIP with fixed timestamps, fixed permissions and an explicit file
 byte-identical archives. Regenerate and commit `desktop/plugin.js` after translation edits.
 
 Core/TUI validation checks all keys and named/positional format arguments.
-Desktop unit tests check all 5,597 catalog entries, registration, array/object shapes,
+Desktop unit tests check all 8,032 catalog entries, registration, array/object shapes,
 critical navigation, conditional labels and Ukrainian plurals.
 Installer tests use synthetic temporary homes, including a path with Ukrainian letters.
 They cover update backups, preservation of config/secrets/conversation sentinels,

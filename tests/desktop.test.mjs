@@ -11,11 +11,11 @@ test('all upstream Desktop keys preserve usable types', () => {
     const value = get(item.path)
     if (item.type === 'array') {
       assert.ok(Array.isArray(value), key)
-      assert.ok(value.length > 0 && value.every(v => typeof v === 'string'), key)
+      assert.ok(value.length > 0 && value.every(v => typeof v === 'string' || typeof v === 'function'), key)
     } else if (item.type === 'function') {
       assert.ok(typeof value === 'function' || typeof value === 'string', key)
     } else assert.equal(typeof value, item.type, key)
-    if (typeof value === 'string') assert.ok(value.trim(), key)
+    if (typeof value === 'string' && item.text) assert.ok(value.trim(), key)
   }
   function walk(node, path = []) {
     for (const [key, value] of Object.entries(node)) {

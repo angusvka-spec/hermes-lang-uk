@@ -10,7 +10,10 @@ import plugin from '../desktop/plugin.js'
 const source = process.env.HERMES_SOURCE
 if (!source) throw new Error('Set HERMES_SOURCE to the upstream Hermes checkout')
 const root = path.resolve(source)
-const {build} = await import(pathToFileURL(path.join(root, 'node_modules/esbuild/lib/main.js')).href)
+// npm hoists esbuild to the root, pnpm keeps it in the Desktop workspace.
+const bundlers = ['node_modules', 'apps/desktop/node_modules'].map(dir => path.join(root, dir, 'esbuild/lib/main.js'))
+const present = await Promise.all(bundlers.map(file => fs.access(file).then(() => true, () => false)))
+const {build} = await import(pathToFileURL(bundlers[Math.max(0, present.indexOf(true))]).href)
 const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'hermes-uk-integration-'))
 try {
   const alias = {'@': path.join(root, 'apps/desktop/src')}
@@ -42,7 +45,9 @@ try {
     const resolved = api.resolveTranslations('uk')
     for (const [key, item] of Object.entries(reference)) {
       const actual = read(resolved, item.path)
-      assert.equal(Array.isArray(actual) ? 'array' : typeof actual, item.type, `${mode}: ${key}`)
+      // The redesigned shell formats `redesign.*` pack strings itself and ignores functions there.
+      const expected = item.path[0] === 'redesign' && item.type === 'function' ? 'string' : item.type
+      assert.equal(Array.isArray(actual) ? 'array' : typeof actual, expected, `${mode}: ${key}`)
     }
     assert.equal(resolved.sidebar.nav.capabilities, 'Можливості')
     assert.match(resolved.intro.stock.none[0], /^Опишіть/)
